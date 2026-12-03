@@ -1,0 +1,5 @@
+out/
+node_modules/
+research/
+.makefun/claim-code.txt
+*.tar.gz

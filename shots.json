@@ -1,0 +1,18 @@
+[
+  {
+    "name": "1-finish.jpg",
+    "query": "?shot=line&seed=7"
+  },
+  {
+    "name": "2-saltpan.jpg",
+    "query": "?shot=play&seed=7"
+  },
+  {
+    "name": "3-pack.jpg",
+    "query": "?shot=pack&seed=7"
+  },
+  {
+    "name": "4-garage.jpg",
+    "query": "?shot=garage&seed=7"
+  }
+]
