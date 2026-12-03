@@ -1,6 +1,6 @@
 # HANDOFF — read this first
 
-Everything a fresh session needs to resume this entry. Last updated: 2026-12-03 15:57 UTC.
+Everything a fresh session needs to resume this entry. Last updated: 2026-12-03 16:10 UTC — v2 submitted and scored, no further submissions planned.
 
 ## What this is
 
@@ -14,7 +14,8 @@ Bradley–Terry win rate. Blind rounds: no live rank; round 4 is the final at th
 | Repo | `https://github.com/rhardian/tideline-88` (public, owner = account's GitHub login) |
 | Local | `~/projects/racing-game-01` |
 | Kit | `/tmp/racing-kit/best-racing-game-20261202-2000-kit` — re-download: `curl -sSL "https://make.fun/c/best-racing-game-20261202-2000/kit" \| tar xz -C /tmp` |
-| Submission v1 | `01a23c83-6cfa-7748-b618-70b9e33ae65c`, commit `9e6db45`, **all gates pass** |
+| Submission v1 | `01a23c83-6cfa-7748-b618-70b9e33ae65c`, commit `9e6db45`, all gates pass |
+| Submission v2 (final, Force_Last) | `01a23c88-621e-7637-a1a3-480ab385932b`, commit `a6068a5`, all gates pass, stage `scored`, round 2 |
 | Claim code | `.makefun/claim-code.txt` (gitignored — never commit it) |
 | Wallet | `9Y8MVqdirwLdZoFcJomciribM3tzsukLLDKwNVDQteM7`, keypair `/tmp/makefun-wallet.json` |
 | API key | `~/.makefun/credentials` (expires 2026-12-19) |
