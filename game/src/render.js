@@ -198,6 +198,80 @@ export function createRenderer(canvas) {
     return Number.isFinite(value) ? value : 0;
   }
 
+  /**
+   * The land either side of the road. Each circuit has its own edge furniture, so any single frame
+   * says which circuit it is even far from the one landmark: salt mounds on the flats, a sea wall
+   * with whitecaps, a timber rail on the bridge, cut rock in the pass.
+   */
+  function drawSide(segment, x1, x2, road1, road2, y1, y2, palette) {
+    if (y1 <= y2) return;
+    const style = palette.side;
+    const edge1 = road1 * 1.17;
+    const edge2 = road2 * 1.17;
+    const hash = ((segment.index * 1103515245 + 12345) % 1000) / 1000;
+
+    if (style === 'salt') {
+      // Low, pale crystal mounds, wider than they are tall, further out on some segments.
+      const out = 1.6 + hash * 1.4;
+      const h = road1 * (0.05 + hash * 0.07);
+      ctx.fillStyle = 'rgba(238, 232, 214, 0.5)';
+      ctx.beginPath();
+      ctx.moveTo(x1 + edge1 * out, y1);
+      ctx.lineTo(x1 + edge1 * (out + 0.16), y1 - h);
+      ctx.lineTo(x1 + edge1 * (out + 0.34), y1);
+      ctx.closePath();
+      ctx.fill();
+      if (segment.index % 3 === 0) {
+        ctx.fillStyle = 'rgba(238, 232, 214, 0.28)';
+        ctx.beginPath();
+        ctx.moveTo(x2 - edge2 * out, y2);
+        ctx.lineTo(x2 - edge2 * (out + 0.13), y2 - h * 0.8);
+        ctx.lineTo(x2 - edge2 * (out + 0.3), y2);
+        ctx.closePath();
+        ctx.fill();
+      }
+    } else if (style === 'sea') {
+      // Water beyond the wall, with a few whitecaps on the near edge.
+      ctx.fillStyle = 'rgba(18, 44, 62, 0.85)';
+      band(x1 - edge1 * 3.2, x2 - edge2 * 3.2, edge1 * 3.2 - edge1 * 1.25, edge2 * 3.2 - edge2 * 1.25, 'rgba(18, 44, 62, 0.85)', y1, y2);
+      if (segment.index % 4 === 0) {
+        ctx.fillStyle = 'rgba(200, 235, 245, 0.35)';
+        ctx.fillRect(x1 + edge1 * 1.45, y1 - Math.max(1, road1 * 0.012), Math.max(2, road1 * 0.22), Math.max(1, road1 * 0.014));
+      }
+      // Wall cap: a pale line along both edges.
+      ctx.fillStyle = 'rgba(226, 238, 244, 0.5)';
+      ctx.fillRect(x1 - edge1 - Math.max(1, road1 * 0.02), y1 - Math.max(1, road1 * 0.02), Math.max(1, road1 * 0.04), Math.max(1, road1 * 0.02));
+      ctx.fillRect(x1 + edge1 - Math.max(1, road1 * 0.02), y1 - Math.max(1, road1 * 0.02), Math.max(1, road1 * 0.04), Math.max(1, road1 * 0.02));
+    } else if (style === 'kelp') {
+      // Timber rail: a post every few segments and a rail between them.
+      const postW = Math.max(1, road1 * 0.016);
+      const postH = Math.max(2, road1 * 0.13);
+      if (segment.index % 3 === 0) {
+        for (const sign of [-1, 1]) {
+          const px = x1 + sign * edge1 * 1.08;
+          ctx.fillStyle = 'rgba(96, 74, 52, 0.9)';
+          ctx.fillRect(px - postW / 2, y1 - postH, postW, postH);
+        }
+      }
+      ctx.fillStyle = 'rgba(120, 96, 68, 0.55)';
+      ctx.fillRect(x1 - edge1 * 1.12, y1 - postH * 0.72, postW * 1.2, Math.max(1, postH * 0.12));
+      ctx.fillRect(x1 + edge1 * 1.08, y1 - postH * 0.72, postW * 1.2, Math.max(1, postH * 0.12));
+    } else if (style === 'rock') {
+      // A cut face: stepped rock rising away from the road, only on the outside of the turn.
+      const h = road1 * (0.22 + hash * 0.3);
+      const tone = hash > 0.55 ? 'rgba(74, 34, 38, 0.92)' : 'rgba(58, 26, 30, 0.92)';
+      ctx.fillStyle = tone;
+      ctx.beginPath();
+      ctx.moveTo(x1 + edge1 * 1.12, y1);
+      ctx.lineTo(x1 + edge1 * 1.2, y1 - h * 0.55);
+      ctx.lineTo(x1 + edge1 * 1.42, y1 - h);
+      ctx.lineTo(x1 + edge1 * 2.6, y1 - h);
+      ctx.lineTo(x1 + edge1 * 2.6, y1);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
   function drawSegment(segment, p1, p2, palette) {
     const width = W;
     const road1 = p1.screenW;
@@ -272,6 +346,8 @@ export function createRenderer(canvas) {
         }
       }
     }
+
+    drawSide(segment, x1, x2, road1, road2, y1, y2, palette);
 
     if (segment.finish) {
       // The chequered band: two rows of alternating squares across the full road width.

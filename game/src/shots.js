@@ -6,10 +6,10 @@ import { createRace, makeAutopilot, stepRace, EVENT_FINISH } from './world.js';
 
 const SCENES = {
   start: { mode: 'grid', track: 0, car: 0, seconds: 6, screen: 'title' },
-  garage: { mode: 'grid', track: 1, car: 2, seconds: 4, screen: 'garage' },
+  garage: { mode: 'grid', track: 2, car: 2, seconds: 4, screen: 'garage' },
   play: { mode: 'grid', track: 0, car: 0, seconds: 21, screen: 'race' },
   pack: { mode: 'grid', track: 3, car: 4, seconds: 6.5, screen: 'race' },
-  drift: { mode: 'grid', track: 2, car: 3, seconds: 33, screen: 'race' },
+  drift: { mode: 'grid', track: 0, car: 3, seconds: 33, screen: 'race' },
   line: { mode: 'grid', track: 1, car: 1, seconds: 26, screen: 'race', line: true },
   gauntlet: { mode: 'gauntlet', track: 3, car: 5, seconds: 18, screen: 'race' },
   results: { mode: 'grid', track: 0, car: 0, seconds: 0, screen: 'results' },

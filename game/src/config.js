@@ -142,6 +142,7 @@ export const CARS = [
 export const TRACKS = [
   {
     id: 'saltpan',
+    side: 'salt',
     name: 'Saltpan Sweep',
     district: 'Meridian Flats',
     length: '4.2 km',
@@ -172,6 +173,7 @@ export const TRACKS = [
   },
   {
     id: 'dike',
+    side: 'sea',
     name: 'Dike Run',
     district: 'North Seawall',
     length: '5.8 km',
@@ -203,6 +205,7 @@ export const TRACKS = [
   },
   {
     id: 'kelp',
+    side: 'kelp',
     name: 'Kelp Bridge',
     district: 'South Sound',
     length: '3.9 km',
@@ -233,6 +236,7 @@ export const TRACKS = [
   },
   {
     id: 'redline',
+    side: 'rock',
     name: 'Redline Pass',
     district: 'East Scarp',
     length: '6.1 km',
